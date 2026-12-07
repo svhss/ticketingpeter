@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pull the latest version from GitHub and restart the service.
-# Usage (on the Pi):  /opt/ticketingpeter/update.sh
+# Usage (on the server):  /var/www/ticketingpeter.vitarius.hu/update.sh
 set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"

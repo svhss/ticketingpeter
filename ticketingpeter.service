@@ -5,10 +5,10 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-# Change to the Pi user that owns /opt/ticketingpeter and /var/lib/ticketingpeter.
+# Change to the user that owns the app folder and /var/lib/ticketingpeter.
 User=pi
-WorkingDirectory=/opt/ticketingpeter
-ExecStart=/usr/bin/env node /opt/ticketingpeter/server.js
+WorkingDirectory=/var/www/ticketingpeter.vitarius.hu
+ExecStart=/usr/bin/env node /var/www/ticketingpeter.vitarius.hu/server.js
 Environment=PORT=3000
 Environment=HOST=0.0.0.0
 Environment=DATA_DIR=/var/lib/ticketingpeter

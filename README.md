@@ -39,24 +39,38 @@ node server.js
 # Node (ha nincs): node -v  → ha < 18:
 #   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
 
-sudo git clone https://github.com/svhss/ticketingpeter.git /opt/ticketingpeter
+sudo git clone https://github.com/svhss/ticketingpeter.git /var/www/ticketingpeter.vitarius.hu
 sudo mkdir -p /var/lib/ticketingpeter
-sudo chown -R "$USER": /opt/ticketingpeter /var/lib/ticketingpeter
+sudo chown -R "$USER": /var/www/ticketingpeter.vitarius.hu /var/lib/ticketingpeter
 
 # service: a User= sort írd át a saját felhasználódra
-sed "s/^User=pi$/User=$USER/" /opt/ticketingpeter/ticketingpeter.service | sudo tee /etc/systemd/system/ticketingpeter.service >/dev/null
+sed "s/^User=pi$/User=$USER/" /var/www/ticketingpeter.vitarius.hu/ticketingpeter.service | sudo tee /etc/systemd/system/ticketingpeter.service >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now ticketingpeter
 curl -s http://localhost:3000/healthz   # → ok
 ```
 
-Utána a `ticketingpeter.vitarius.hu` aldomaint a reverse proxyban a Pi `:3000` portjára kell irányítani.
-Feltöltési limit a proxyban legalább **60 MB** legyen (pl. nginx `client_max_body_size 60m;`).
+Az adatok (jegyek, fotók) a `/var/lib/ticketingpeter` mappába kerülnek, nem a web rootba.
+
+### Caddy
+
+**Ne** `php_fastcgi` / `file_server` blokk legyen – az app Node szerver, a Caddy csak továbbítja:
+
+```json
+{
+  "match": [{ "host": ["ticketingpeter.vitarius.hu"] }],
+  "handle": [{ "handler": "reverse_proxy", "upstreams": [{ "dial": "localhost:3000" }] }],
+  "terminal": true
+}
+```
+
+Caddyfile alakban: `ticketingpeter.vitarius.hu { reverse_proxy localhost:3000 }`.
+Más proxy esetén a feltöltési limit legalább **60 MB** legyen (pl. nginx `client_max_body_size 60m;`).
 
 ## Frissítés
 
 ```bash
-/opt/ticketingpeter/update.sh
+/var/www/ticketingpeter.vitarius.hu/update.sh
 ```
 
 (`git pull --ff-only` + `systemctl restart ticketingpeter`.)
