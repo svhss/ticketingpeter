@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14365c">
+  <title>Hiba bejelentése · Veritas termelés</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/feltoltes.js"></script>
+</head>
+<body class="page-upload">
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/favicon.svg" alt=""><span>Veritas termelés <b>Hibajegyek</b></span></a>
+  </header>
+
+  <main class="narrow">
+    <form id="form" class="card form" novalidate>
+      <h1>Új hiba bejelentése</h1>
+
+      <div class="field">
+        <span class="label">Fotók <em>*</em></span>
+        <div class="pick">
+          <label class="btn btn-big">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>
+            Fénykép
+            <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+          </label>
+          <label class="btn btn-big btn-ghost">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm2 0v10.6l3.3-3.3a1 1 0 0 1 1.4 0l2.3 2.3 4.3-4.3a1 1 0 0 1 .7-.3V5H6Zm3 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+            Galéria
+            <input id="gallery" type="file" accept="image/*" multiple hidden>
+          </label>
+        </div>
+        <div id="thumbs" class="thumbs"></div>
+        <p class="hint" id="photoHint">Legfeljebb 10 fotó. A képek feltöltés előtt automatikusan kisebbek lesznek.</p>
+      </div>
+
+      <label class="field">
+        <span class="label">Gépsor / gép <em>*</em></span>
+        <select id="line" required></select>
+      </label>
+
+      <label class="field">
+        <span class="label">Rövid leírás <em>*</em></span>
+        <input id="title" type="text" maxlength="200" required placeholder="pl. Hajlítás után repedés a csövön">
+      </label>
+
+      <label class="field">
+        <span class="label">Részletek</span>
+        <textarea id="description" rows="4" maxlength="5000" placeholder="Mi történt, mikor, hány darabot érint…"></textarea>
+      </label>
+
+      <fieldset class="field">
+        <legend class="label">Prioritás</legend>
+        <div class="segmented">
+          <label><input type="radio" name="priority" value="alacsony"><span>Alacsony</span></label>
+          <label><input type="radio" name="priority" value="normal" checked><span>Normál</span></label>
+          <label class="seg-urgent"><input type="radio" name="priority" value="surgos"><span>Sürgős</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field">
+        <span class="label">Bejelentő neve</span>
+        <input id="reporter" type="text" maxlength="100" autocomplete="name">
+      </label>
+
+      <p id="error" class="error" hidden></p>
+      <div class="progress" id="progress" hidden><div></div></div>
+      <button id="submit" class="btn btn-primary btn-block" type="submit">Bejelentés küldése</button>
+    </form>
+
+    <section class="list-section">
+      <div class="section-head">
+        <h2>Bejelentések</h2>
+        <label class="switch"><input id="onlyMine" type="checkbox"><span>Csak az enyéim</span></label>
+      </div>
+      <div id="list" class="tickets"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+[Unit]
+Description=ticketingpeter - termelesi hibajegyek (demo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change to the Pi user that owns /opt/ticketingpeter and /var/lib/ticketingpeter.
+User=pi
+WorkingDirectory=/opt/ticketingpeter
+ExecStart=/usr/bin/env node /opt/ticketingpeter/server.js
+Environment=PORT=3000
+Environment=HOST=0.0.0.0
+Environment=DATA_DIR=/var/lib/ticketingpeter
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

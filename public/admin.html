@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14365c">
+  <title>Admin · Veritas termelés hibajegyek</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body class="page-admin">
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/favicon.svg" alt=""><span>Veritas termelés <b>Hibajegyek</b></span></a>
+    <span class="role">Admin</span>
+    <nav>
+      <a href="/feltoltes">Bejelentő oldal</a>
+      <a href="/api/export.csv" class="btn btn-small">CSV export</a>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <section id="counters" class="counters"></section>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Keresés: cím, leírás, bejelentő, #szám…">
+      <select id="lineFilter"></select>
+      <select id="prioFilter">
+        <option value="">Minden prioritás</option>
+        <option value="surgos">Sürgős</option>
+        <option value="normal">Normál</option>
+        <option value="alacsony">Alacsony</option>
+      </select>
+    </div>
+
+    <div id="split" class="split">
+      <div id="list" class="admin-list"></div>
+      <aside id="detail" class="detail card">
+        <p class="empty">Válassz egy hibajegyet a listából.</p>
+      </aside>
+    </div>
+
+    <details class="card lines-admin" id="linesAdmin">
+      <summary><h2>Gépsorok / gépek</h2><span class="muted small">a bejelentő oldal legördülő listája</span></summary>
+      <div id="linesList" class="lines-list"></div>
+      <div class="lines-add">
+        <input id="newLine" type="text" maxlength="100" placeholder="Új gépsor / gép neve">
+        <button id="addLine" class="btn" type="button">Hozzáadás</button>
+      </div>
+      <div class="lines-save">
+        <span id="linesDirty" class="muted small" hidden>Nem mentett változások</span>
+        <button id="saveLines" class="btn btn-primary" type="button">Mentés</button>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
